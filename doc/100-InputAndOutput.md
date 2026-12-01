@@ -159,7 +159,7 @@ For blocks that produce multiple output types, create multiple output handlers a
 
 ## Profiling
 
-When using the `InputHandler` and `OutputHandler` API, profiling is taken care of by the framework. The `$base.profile(BlockBase.PROFILE_OUTPUT)` action is automatically called when an `OutputHandler` is used to send an output. Similarly, on a dropped event (an event where the timestamp is too old), the `$base.droppedEvent(<evt>, <time>)` is automatically called which forwards the event to the `DroppedEvent.CHANNEL`. An EPL monitor can receive these events to report the dropped events.
+When using the `InputHandler` and `OutputHandler` API, profiling is taken care of by the framework. The framework profiles outputs sent through an `OutputHandler` automatically, and counts them by event type. A block that sends outputs another way must call `$base.profile(BlockBase.PROFILE_OUTPUT)` itself. Similarly, on a dropped event (an event where the timestamp is too old), the `$base.droppedEvent(<evt>, <time>)` is automatically called which forwards the event to the `DroppedEvent.CHANNEL`. An EPL monitor can receive these events to report the dropped events.
 
 ## Semantic types
 
