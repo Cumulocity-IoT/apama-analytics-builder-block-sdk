@@ -104,6 +104,7 @@ The following table lists the allowed values for `@$blockCategory` and the categ
 | Output|Output |
 | Logic|Logic |
 | Calculations|Calculation |
+| AI/ML|AI/ML |
 | Aggregates|Aggregate |
 | Flow Manipulation|Flow Manipulation |
 | Utilities|Utility |

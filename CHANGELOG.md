@@ -3,6 +3,12 @@
 ## TBC
 * `CumulocityInputHandler.measurementConsumed(Measurement)` has been added. Blocks that listen for `Measurement` events with their own listeners, rather than through `CumulocityInputHandler.createListeners`, should call it for each `Measurement` they use, otherwise the microservice's metrics report the `Measurement` as not used by any block.
 
+* Blocks can now set `@$blockCategory` to `AI/ML` to appear in the new **AI/ML** section of the model editor's palette, which is shown after **Calculation**. See [Allowed categories](doc/020-NamingAndDoc.md#allowed-categories) for the full list.
+
+* The ONNX block now loads its ONNX model when the analytic model is validated, rather than on the first input. In a test, a model that names an ONNX file that is missing from `onnxModelDir`, is corrupt, or has an input or output that is not a tensor now fails when it is created, with a message that gives the reason. A model with a sequence or map output previously crashed the correlator.
+
+* The ONNX block no longer reports a failed run of its ONNX model in an `error` property of its output. A failed run, or one that does not finish within the time limit, now fails the analytic model, with a message that gives the reason. An input pulse that does not have a property for every input of the ONNX model is not a failed run: the block does not run the ONNX model and sends no output. This is a **breaking change** for a test that checks the `error` property. The time limit is 1 second by default; a test can change it by starting the correlator with `-DanalyticsBuilder.onnx.timeoutSecs=<seconds>`.
+
 ## 27.260.0
 * Log messages from custom blocks are shown on the **Logs** page of the Streaming Analytics application and in the logs pane of the model editor if they start with the prefix returned by `BlockBase.getLogPrefix()`. See [Logging from blocks](doc/045-Logging.md) for details.
 
