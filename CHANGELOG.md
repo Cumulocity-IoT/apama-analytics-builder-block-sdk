@@ -7,6 +7,8 @@
 
 * The ONNX block now loads its ONNX model when the analytic model is validated, rather than on the first input. In a test, a model that names an ONNX file that is missing from `onnxModelDir`, is corrupt, or has an input or output that is not a tensor now fails when it is created, with a message that gives the reason. A model with a sequence or map output previously crashed the correlator.
 
+* The ONNX block now loads each ONNX model file once, and shares the loaded copy between all the devices and all the analytic models that use the file. Previously it loaded a copy for each device. A file that is replaced in `onnxModelDir` is loaded again by the next analytic model that is created; analytic models that are already running keep the copy they were created with.
+
 * The ONNX block no longer reports a failed run of its ONNX model in an `error` property of its output. A failed run, or one that does not finish within the time limit, now fails the analytic model, with a message that gives the reason. An input pulse that does not have a property for every input of the ONNX model is not a failed run: the block does not run the ONNX model and sends no output. This is a **breaking change** for a test that checks the `error` property. The time limit is 1 second by default; a test can change it by starting the correlator with `-DanalyticsBuilder.onnx.timeoutSecs=<seconds>`.
 
 ## 27.260.0
