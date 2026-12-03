@@ -75,6 +75,11 @@ class Block(object):
 			self.data['isPreviewBlock'] = True
 		return self
 
+	def setRequiredAddOn(self, requiredAddOn):
+		if requiredAddOn:
+			self.data['requiredAddOn'] = requiredAddOn
+		return self
+
 	def setTitleIsDerived(self, titleIsDerived):
 		if titleIsDerived:
 			self.data['titleIsDerived'] = True
@@ -250,6 +255,7 @@ class ValidateBlockDollarFields:
 		self.data['$blockType'] = False
 		self.data['$derivedName'] = False
 		self.data['$isPreviewBlock'] = False
+		self.data['$requiredAddOn'] = False
 		self.data['$titleIsDerived'] = False
 		self.fieldWithMultipleOccurances = ['$replacesBlock', '$consumesInput', '$producesOutput']
 
@@ -264,6 +270,7 @@ blockTypeIdentifierTypeXPath = "./DollarFields/DollarField[@name='$blockType']/D
 blockTypeIdentifierDerivedNameXPath = "./DollarFields/DollarField[@name='$derivedName']/Description"
 blockTypeIdentifierTitleIsDerivedXPath = "./DollarFields/DollarField[@name='$titleIsDerived']/Description"
 blockTypeIdentifierIsPreviewBlockXPath = "./DollarFields/DollarField[@name='$isPreviewBlock']/Description"
+blockTypeIdentifierRequiredAddOnXPath = "./DollarFields/DollarField[@name='$requiredAddOn']/Description"
 blockReplacesIdentifierXPath = "./DollarFields/DollarField[@name='$replacesBlock']/Description"
 inputIdentifierXPath = "./Action[@name=\"$process\"]/Parameters/Parameter"
 inputNameIdentifierXPath = "./Action[@name=\"$process\"]/DollarFields/DollarField[@name=\'$inputName\']/Description"
@@ -717,6 +724,10 @@ class BlockGenerator:
 		isPreviewBlock = typeElement.find(blockTypeIdentifierIsPreviewBlockXPath)
 		if isPreviewBlock is not None and isPreviewBlock.text.lower() != 'false':
 			block.setIsPreviewBlock(isPreviewBlock.text.strip())
+		# set requiredAddOn for the block
+		requiredAddOn = typeElement.find(blockTypeIdentifierRequiredAddOnXPath)
+		if requiredAddOn is not None and requiredAddOn.text is not None:
+			block.setRequiredAddOn(requiredAddOn.text.strip())
 		# set titleIsDerived Name for the block
 		titleIsDerived = typeElement.find(blockTypeIdentifierTitleIsDerivedXPath)
 		if titleIsDerived is not None and titleIsDerived.text != 'false':
