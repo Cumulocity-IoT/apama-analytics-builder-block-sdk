@@ -36,8 +36,7 @@ The `analytics_builder` script takes a two-word command, followed by any argumen
 
 * `upload extension --cumulocity_url <url> --username <user> --password <password> --input <path to zip file>`
 
-  Upload an extension to a Cumulocity instance.  Note that the 'apama-ctrl-starter' version of Apama in Cumulocity does not support extensions and thus you cannot use it for custom blocks.
-  Ask your support contact to upgrade to a fully-featured version of the Apama-ctrl microservice.
+  Upload an extension to a Cumulocity instance.
 
 * `list extensions --cumulocity_url <url> --username <user> --password <password> `
 
