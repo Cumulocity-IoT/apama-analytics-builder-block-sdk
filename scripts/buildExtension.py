@@ -425,17 +425,9 @@ def prepareRemoteOptions(args, remote):
 
 # Check if extensions are supported by the microservice
 def checkIfExtensionsSupported(connection,ignoreVersion):
-	supportsExtensions  = False
 	try:
 		resp = json.loads(connection.request('GET',f'/service/cep/capabilities'))
-		# For backward compatibility, if 'extensionsSupported' field is not present, we check 'is_starter_mode' 
-		# field from /diagnostics/apamaCtrlStatus
-		if 'extensionsSupported' in resp:
-			supportsExtensions = resp['extensionsSupported']
-		else:
-			resp = json.loads(connection.request('GET',f'/service/cep/diagnostics/apamaCtrlStatus'))
-			supportsExtensions = not resp.get('is_starter_mode', True)
-		if not supportsExtensions:
+		if not resp.get('extensionsSupported', False):
 			if ignoreVersion:
 				print(f'WARNING: Extensions are not supported by the current microservice variant.')
 			else:
